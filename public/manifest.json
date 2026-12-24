@@ -1,0 +1,17 @@
+{
+  "name": "ToonFlix Thumbnail Studio",
+  "short_name": "ToonFlix",
+  "description": "Anime & Movie Thumbnail Generator with Jikan/TMDB integration and Telegram posting.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

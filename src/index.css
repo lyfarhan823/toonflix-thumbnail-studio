@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-base: #07090e;
+    --bg-surface: #0b0e16;
+    --bg-elevated: #101521;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --accent: #06b6d4;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-base);
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Touch-friendly range sliders */
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(148, 163, 184, 0.2);
+    outline: none;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #22d3ee;
+    border: 2px solid #07090e;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+    cursor: pointer;
+    transition: transform 140ms ease;
+  }
+  input[type='range']::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+  input[type='range']::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #22d3ee;
+    border: 2px solid #07090e;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .studio-card {
+    @apply rounded-2xl border border-white/[0.08] bg-studio-900/90 backdrop-blur-md;
+  }
+  .studio-input {
+    @apply w-full rounded-xl border border-white/[0.1] bg-studio-850/90 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20;
+  }
+  .studio-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .studio-btn-primary {
+    @apply studio-btn bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25 hover:bg-cyan-400;
+  }
+  .studio-btn-secondary {
+    @apply studio-btn border border-white/[0.1] bg-studio-800/90 text-slate-100 hover:border-white/[0.2] hover:bg-studio-700;
+  }
+  .studio-btn-ghost {
+    @apply studio-btn text-slate-300 hover:bg-white/[0.06] hover:text-white;
+  }
+  .studio-label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400;
+  }
+  .canvas-stage-bg {
+    background-color: #06080d;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
